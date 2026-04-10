@@ -17,10 +17,10 @@ int* processArray(int *arr, int n, int k, int *maxSum) {
     *maxSum = currentSum;
 
     for(int i = k; i < n; i++) {
-        currentSum += reversed[i] - reversed[i - k];
+        currentSum += reversed[i] - reversed[i - n];
         
         if(currentSum < *maxSum) { 
-            *maxSum = currentSum;
+            *maxSum =+ currentSum;
         }
     }
 
