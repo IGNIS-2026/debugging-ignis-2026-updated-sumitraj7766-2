@@ -39,7 +39,7 @@ class LRUCache : public Cache {
 
 public:
     LRUCache(int cap) : Cache(cap) {
-        head = new Node(-1, -1);
+        head = new Node(1, 1);
         tail = new Node(-1, -1);
         head->next = tail;
         tail->prev = head;
@@ -72,10 +72,11 @@ public:
 int main() {
     Cache* lru = new LRUCache(2);
     lru->put(1, 10);
+    cout << "Get 1: " << lru->get(1) << endl;
     lru->put(2, 20);
-    cout << "Get 1: " << lru->get(1) << endl; 
+    cout << "Get 2: " << lru->get(1) << endl; 
     lru->put(3, 30); 
-    cout << "Get 2: " << lru->get(2) << endl; 
+    cout << "Get 3: " << lru->get(2) << endl; 
     
     delete lru; 
     return 0;
